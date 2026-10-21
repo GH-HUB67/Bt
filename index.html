@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💖 Gửi Bích Tuyền 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; height:100%; overflow:hidden; font-family:'Quicksand',sans-serif;
+    background:#1a0a1e; user-select:none; -webkit-user-select:none; touch-action:none; }
+
+  /* ===== INTRO ===== */
+  #intro { position:fixed; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:30px;
+    background:radial-gradient(circle at center,#3d1a3e 0%,#1a0a1e 70%,#0a0510 100%);
+    z-index:100; transition:opacity 1.2s ease; padding:20px; }
+  #intro.fade-out { opacity:0; pointer-events:none; }
+  #intro .stars { position:absolute; inset:0; overflow:hidden; }
+  #intro .star { position:absolute; background:#fff; border-radius:50%;
+    animation:twinkle 2s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.3;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+  .intro-subtitle { position:relative; z-index:2; font-size:18px; color:#ffb3cc;
+    text-align:center; animation:pulseText 2.5s ease-in-out infinite; }
+  @keyframes pulseText { 0%,100%{opacity:.7} 50%{opacity:1} }
+  #startBtn { position:relative; z-index:2; padding:22px 48px; font-size:24px;
+    font-weight:700; font-family:'Quicksand',sans-serif; color:#fff;
+    background:linear-gradient(135deg,#ff4b8a,#ff6ba8,#ff4b8a);
+    background-size:200% 200%; border:none; border-radius:60px; cursor:pointer;
+    box-shadow:0 0 30px rgba(255,75,138,.7),0 0 60px rgba(255,75,138,.4),inset 0 -4px 0 rgba(0,0,0,.2);
+    animation:btnPulse 2s ease-in-out infinite,btnShine 3s linear infinite;
+    transition:transform .2s; }
+  #startBtn:active { transform:scale(.95); }
+  @keyframes btnPulse {
+    0%,100%{box-shadow:0 0 30px rgba(255,75,138,.7),0 0 60px rgba(255,75,138,.4),inset 0 -4px 0 rgba(0,0,0,.2)}
+    50%{box-shadow:0 0 50px rgba(255,75,138,1),0 0 100px rgba(255,75,138,.6),inset 0 -4px 0 rgba(0,0,0,.2)}
+  }
+  @keyframes btnShine { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    /* ===== LOVE SCREEN ===== */
+  #loveScreen { position:fixed; inset:0; display:flex; align-items:center;
+    justify-content:center; z-index:50; opacity:0; pointer-events:none;
+    transition:opacity 1.5s ease;
+    background:linear-gradient(160deg,#2a0a1e 0%,#4a1530 50%,#2a0a1e 100%); }
+  #loveScreen.active { opacity:1; pointer-events:auto; }
+  #heartBg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .floating-heart { position:absolute; bottom:-50px; opacity:0;
+    animation:floatHeart linear infinite;
+    filter:drop-shadow(0 0 10px rgba(255,100,150,.8)); }
+  @keyframes floatHeart {
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.9} 90%{opacity:.9}
+    100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  }
+  #loveTextContent { position:relative; z-index:2; max-width:90%; text-align:center;
+    font-family:'Dancing Script',cursive; font-size:clamp(26px,7vw,54px);
+    font-weight:700; color:#fff; line-height:1.5; padding:20px;
+    text-shadow:0 0 20px rgba(255,100,150,.9),0 0 40px rgba(255,100,150,.6),0 0 80px rgba(255,100,150,.3);
+    opacity:0; transform:scale(.8); transition:opacity .4s ease,transform .4s ease; }
+  #loveTextContent.show { opacity:1; transform:scale(1); }
+
+  /* ===== FINAL TEXT ===== */
+  #finalTextOverlay { position:fixed; inset:0; display:flex; align-items:center;
+    justify-content:center; z-index:40; pointer-events:none; opacity:0;
+    transition:opacity 2s ease; }
+  #finalTextOverlay.show { opacity:1; }
+  #finalTextOverlay .final-text { font-family:'Dancing Script',cursive;
+    font-size:clamp(60px,15vw,140px); font-weight:700; color:#fff; text-align:center;
+    text-shadow:0 0 30px rgba(255,100,150,1),0 0 60px rgba(255,100,150,.8),
+      0 0 100px rgba(255,100,150,.5),0 0 150px rgba(255,100,150,.3);
+    animation:finalPulse 2s ease-in-out infinite; }
+  @keyframes finalPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="stars" id="stars"></div>
+  <div class="intro-subtitle">Có điều này anh muốn nói với em...</div>
+  <button id="startBtn">💖 Nhấn Vào Đây 💖</button>
+</div>
+
+<div id="loveScreen">
+  <div id="heartBg"></div>
+  <div id="loveTextContent"></div>
+</div>
+
+<div id="finalTextOverlay">
+  <div class="final-text">Anh Yêu Em</div>
+</div>
+
+<!-- Nhạc nền: nhớ đổi tên file nhạc thành music.mp3 -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* ============================================================
+   PHẦN 4: Khởi tạo + Âm thanh (Link Online) + Câu tỏ tình
+   ============================================================ */
+
+// ⚠️ DÁN LINK MP3 CỦA BẠN VÀO GIỮA 2 DẤU NGOẶC KÉP DƯỚI ĐÂY:
+const MUSIC_URL = "music.mp3"; 
+
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r) {
+    if (typeof r === 'number') r = [r,r,r,r];
+    this.beginPath();
+    this.moveTo(x+r[0],y);
+    this.lineTo(x+w-r[1],y); this.quadraticCurveTo(x+w,y,x+w,y+r[1]);
+    this.lineTo(x+w,y+h-r[2]); this.quadraticCurveTo(x+w,y+h,x+w-r[2],y+h);
+    this.lineTo(x+r[3],y+h); this.quadraticCurveTo(x,y+h,x,y+h-r[3]);
+    this.lineTo(x,y+r[0]); this.quadraticCurveTo(x,y,x+r[0],y);
+    this.closePath(); return this;
+  };
+}
+
+const intro = document.getElementById('intro');
+const loveScreen = document.getElementById('loveScreen');
+const loveTextEl = document.getElementById('loveTextContent');
+const heartBg = document.getElementById('heartBg');
+const finalTextOverlay = document.getElementById('finalTextOverlay');
+const startBtn = document.getElementById('startBtn');
+const bgMusic = document.getElementById('bgMusic');
+
+// Tạo sao
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  const sz = Math.random()*3+1;
+  s.style.width = s.style.height = sz+'px';
+  s.style.animationDelay = Math.random()*2+'s';
+  starsEl.appendChild(s);
+}
+
+// Text-to-speech
+let viVoice = null;
+function loadVoices() {
+  const voices = speechSynthesis.getVoices();
+  viVoice = voices.find(v => v.lang === 'vi-VN' && /male|nam/i.test(v.name)) ||
+            voices.find(v => v.lang === 'vi-VN') ||
+            voices.find(v => v.lang && v.lang.startsWith('vi')) || null;
+}
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  if (viVoice) u.voice = viVoice;
+  u.rate = 1.0; u.pitch = 1.05; u.volume = 1;
+  speechSynthesis.speak(u);
+}
+
+// Trái tim bay nền
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'floating-heart';
+  const emojis = ['💖','💗','💕','💘','❤️','💝','🌹'];
+  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left = Math.random()*100+'%';
+  h.style.fontSize = (16+Math.random()*26)+'px';
+  h.style.animationDuration = (6+Math.random()*6)+'s';
+  h.style.animationDelay = Math.random()*3+'s';
+  heartBg.appendChild(h);
+  setTimeout(() => h.remove(), 15000);
+}
+let heartInterval = null;
+function startHeartBg() {
+  if (heartInterval) return;
+  for (let i = 0; i < 15; i++) spawnHeart();
+  heartInterval = setInterval(spawnHeart, 400);
+}
+
+// Chuỗi câu tỏ tình ban đầu
+const textSequence = [
+  { text: 'Bích Tuyền ơi', duration: 2000 },
+  { text: 'Em là người phụ nữ đẹp nhất trên thế giới này', duration: 3000 },
+  { text: 'Em vừa dễ thương, xinh đẹp, tốt bụng em là người phụ nữ tuyệt vời', duration: 5000 },
+  { text: 'Vợ ơi! Anh Yêu Em', duration: 2000 }
+];
+
+async function showTextLine(text, duration) {
+  loveTextEl.style.fontSize = 'clamp(26px, 7vw, 54px)';
+  loveTextEl.style.lineHeight = '1.5';
+  loveTextEl.style.whiteSpace = 'normal';
+  loveTextEl.textContent = text;
+  loveTextEl.classList.remove('show');
+  void loveTextEl.offsetWidth;
+  loveTextEl.classList.add('show');
+  setTimeout(() => speak(text), 100);
+  await new Promise(r => setTimeout(r, Math.max(200, duration - 400)));
+  loveTextEl.classList.remove('show');
+  await new Promise(r => setTimeout(r, 400));
+  await new Promise(r => setTimeout(r, 200));
+}
+
+async function runTextSequence() {
+  await new Promise(r => setTimeout(r, 800));
+  for (const item of textSequence) {
+    await showTextLine(item.text, item.duration);
+  }
+  await new Promise(r => setTimeout(r, 500));
+  runLovePoetry(); // Chuyển sang phần thơ tình
+}
+
+// Fade in nhạc mượt mà
+function fadeInMusic(targetVol, duration) {
+  if (!bgMusic || bgMusic.error) return;
+  bgMusic.volume = 0;
+  const steps = 50;
+  const stepTime = duration / steps;
+  const volStep = targetVol / steps;
+  let step = 0;
+  const timer = setInterval(() => {
+    step++;
+    if (bgMusic.paused) { clearInterval(timer); return; }
+    bgMusic.volume = Math.min(targetVol, bgMusic.volume + volStep);
+    if (step >= steps) {
+      clearInterval(timer);
+      bgMusic.volume = targetVol;
+    }
+  }, stepTime);
+}
+
+// Nút bắt đầu
+startBtn.addEventListener('click', () => {
+  // Gán link nhạc online vào thẻ audio
+  if (MUSIC_URL && MUSIC_URL.startsWith('http')) {
+    bgMusic.src = MUSIC_URL;
+    bgMusic.load(); // Tải lại để nhận link mới
+  }
+
+  // Phát nhạc
+  const playPromise = bgMusic.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => fadeInMusic(0.4, 2000))
+      .catch(e => {
+        console.log('Không phát được nhạc từ link, dùng nhạc dự phòng:', e);
+        if (typeof startSynthMusic === 'function') startSynthMusic();
+      });
+  }
+
+  intro.classList.add('fade-out');
+  setTimeout(() => {
+    loveScreen.classList.add('active');
+    startHeartBg();
+    runTextSequence();
+  }, 800);
+});
+  /* ============================================================
+   PHẦN 5: Thơ tình yêu + Kết thúc + Nhạc dự phòng
+   ============================================================ */
+
+// 4 bài thơ (mỗi bài hiện 10 giây)
+const lovePoems = [
+  {
+    text: 'Bích Tuyền ơi, em có biết không?\nMỗi ngày qua anh thầm mong\nĐược nhìn thấy nụ cười em tỏa nắng\nLà niềm vui lớn nhất đời anh',
+    duration: 10000
+  },
+  {
+    text: 'Anh không giàu, không giỏi hơn ai\nNhưng có một trái tim yêu em thật thà\nDẫu thế giới ngoài kia có đổi thay\nAnh vẫn là bờ vai cho em tựa',
+    duration: 10000
+  },
+  {
+    text: 'Từ ngày có em, đời anh đổi thay\nMỗi sớm mai thức giấc thấy yêu đời\nEm là lý do anh cố gắng mỗi ngày\nEm là giấc mơ đẹp nhất cuộc đời',
+    duration: 10000
+  },
+  {
+    text: 'Nếu có một điều ước, anh chỉ ước một điều\nĐược nắm tay em đi hết quãng đường dài\nĐược cùng em già đi qua năm tháng\nĐược gọi em là vợ, cả đời này thôi',
+    duration: 10000
+  }
+];
+
+async function showPoemLine(text, duration) {
+  loveTextEl.style.fontSize = 'clamp(20px, 5.5vw, 40px)';
+  loveTextEl.style.lineHeight = '1.7';
+  loveTextEl.style.whiteSpace = 'pre-line';
+  loveTextEl.textContent = text;
+  loveTextEl.classList.remove('show');
+  void loveTextEl.offsetWidth;
+  loveTextEl.classList.add('show');
+  setTimeout(() => speak(text.replace(/\n/g, '. ')), 150);
+  await new Promise(r => setTimeout(r, duration - 500));
+  loveTextEl.classList.remove('show');
+  await new Promise(r => setTimeout(r, 500));
+}
+
+async function runLovePoetry() {
+  // Tăng mật độ trái tim rơi
+  if (heartInterval) clearInterval(heartInterval);
+  heartInterval = setInterval(spawnHeart, 250);
+
+  await new Promise(r => setTimeout(r, 500));
+  for (const poem of lovePoems) {
+    await showPoemLine(poem.text, poem.duration);
+  }
+  
+  // Kết thúc
+  await new Promise(r => setTimeout(r, 400));
+  loveTextEl.classList.remove('show');
+  await new Promise(r => setTimeout(r, 500));
+  loveTextEl.style.display = 'none';
+
+  loveScreen.style.background = 'linear-gradient(160deg,#1a0a1e 0%,#2a0a1e 50%,#1a0a1e 100%)';
+  finalTextOverlay.classList.add('show');
+  speak('Anh yêu em');
+  burstHearts();
+}
+
+// Hiệu ứng bung tim
+function burstHearts() {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden';
+  document.body.appendChild(overlay);
+
+  const emojis = ['💖','💗','💕','💘','❤️','💝','🌹','💐'];
+  for (let i = 0; i < 50; i++) {
+    const h = document.createElement('div');
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    const angle = (Math.PI * 2 * i) / 50 + Math.random() * 0.4;
+    const dist = 250 + Math.random() * 350;
+    h.style.cssText = `
+      position:absolute;left:50%;top:50%;
+      font-size:${20 + Math.random()*35}px;
+      transform:translate(-50%,-50%) scale(0.3);
+      transition:all ${2 + Math.random()*2.5}s cubic-bezier(0.05,0.9,0.2,1);
+      opacity:1;
+      filter:drop-shadow(0 0 8px rgba(255,100,150,0.9));
+    `;
+    overlay.appendChild(h);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        h.style.left = `calc(50% + ${Math.cos(angle) * dist}px)`;
+        h.style.top = `calc(50% + ${Math.sin(angle) * dist}px)`;
+        h.style.transform = `translate(-50%,-50%) rotate(${Math.random()*720-360}deg) scale(${0.8 + Math.random()*1.2})`;
+        h.style.opacity = '0';
+      });
+    });
+  }
+  setTimeout(() => overlay.remove(), 6000);
+}
+
+// ============================================================
+// NHẠC DỰ PHÒNG (Tự tạo bằng Web Audio - chạy khi mất file MP3)
+// ============================================================
+let audioCtx = null, synthStarted = false;
+function startSynthMusic() {
+  if (synthStarted) return;
+  synthStarted = true;
+  try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return; }
+
+  const freq = {
+    C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,
+    C4:261.63,E4:329.63,G4:392,A4:440,
+    C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,
+    C6:1046.5,D6:1174.66,E6:1318.51,G2:98,A2:110,F2:87.31,
+    REST:0
+  };
+  const melody = [
+    'E5','G5','C6','B5','G5','A5','C6','E6','D6','C6',
+    'G5','A5','B5','C6','B5','A5','G5','E5','REST',
+    'C5','E5','G5','A5','G5','E5','C5','D5','REST'
+  ];
+  const chords = ['C3','G2','A2','F2','C3','G2','A2','F2'];
+
+  function playNote(f, start, dur, vol, type) {
+    if (!f) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = f;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(start); osc.stop(start + dur + 0.05);
+  }
+
+  function loop() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime + 0.1;
+    let t = now;
+    melody.forEach(n => {
+      playNote(freq[n], t, 0.5, 0.15, 'triangle');
+      t += 0.4;
+    });
+    const dur = t - now;
+    let ct = now;
+    chords.forEach(c => {
+      playNote(freq[c], ct, 2.4, 0.06, 'sine');
+      playNote(freq[c]*2, ct, 2.4, 0.03, 'sine');
+      ct += 2.4;
+    });
+    setTimeout(loop, dur * 1000 - 200);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
