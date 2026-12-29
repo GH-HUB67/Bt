@@ -2,406 +2,569 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>💖 Gửi Bích Tuyền 💖</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUMPKIN KG - Kho tải mod</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { width:100%; height:100%; overflow:hidden; font-family:'Quicksand',sans-serif;
-    background:#1a0a1e; user-select:none; -webkit-user-select:none; touch-action:none; }
+:root{--cam:#ff7a00;--vang:#ffc233;--chu:#fff3e2;--the:#1d0b2bd9;--vien:#ffffff1f;--toi:.5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;color:var(--chu);min-height:100vh;overflow-x:hidden;padding-bottom:90px;background:#1a0b26}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#ff9a2e,#b8450a 30%,#3a1230 65%,#14071f)}
+h1,h2,.ma{font-family:'Creepster',cursive;font-weight:400;letter-spacing:1.5px}
+h2{font-size:22px}
+.i3{width:1em;height:1em;display:inline-block;vertical-align:middle;filter:drop-shadow(0 .08em .08em #000a);overflow:visible}
+#nen{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+[data-nen=video] #nen,[data-nen=trong] #nen{display:block}
+[data-nen=video]::after{background:#0e0319;opacity:var(--toi)}
+[data-nen=trong]::after{display:none}
+[data-nen=trong]{--the:transparent;--vien:#ffffff55;text-shadow:0 1px 4px #000}
+[data-nen=trong] .suong{display:none}
 
-  /* ===== INTRO ===== */
-  #intro { position:fixed; inset:0; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:30px;
-    background:radial-gradient(circle at center,#3d1a3e 0%,#1a0a1e 70%,#0a0510 100%);
-    z-index:100; transition:opacity 1.2s ease; padding:20px; }
-  #intro.fade-out { opacity:0; pointer-events:none; }
-  #intro .stars { position:absolute; inset:0; overflow:hidden; }
-  #intro .star { position:absolute; background:#fff; border-radius:50%;
-    animation:twinkle 2s ease-in-out infinite; }
-  @keyframes twinkle { 0%,100%{opacity:.3;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
-  .intro-subtitle { position:relative; z-index:2; font-size:18px; color:#ffb3cc;
-    text-align:center; animation:pulseText 2.5s ease-in-out infinite; }
-  @keyframes pulseText { 0%,100%{opacity:.7} 50%{opacity:1} }
-  #startBtn { position:relative; z-index:2; padding:22px 48px; font-size:24px;
-    font-weight:700; font-family:'Quicksand',sans-serif; color:#fff;
-    background:linear-gradient(135deg,#ff4b8a,#ff6ba8,#ff4b8a);
-    background-size:200% 200%; border:none; border-radius:60px; cursor:pointer;
-    box-shadow:0 0 30px rgba(255,75,138,.7),0 0 60px rgba(255,75,138,.4),inset 0 -4px 0 rgba(0,0,0,.2);
-    animation:btnPulse 2s ease-in-out infinite,btnShine 3s linear infinite;
-    transition:transform .2s; }
-  #startBtn:active { transform:scale(.95); }
-  @keyframes btnPulse {
-    0%,100%{box-shadow:0 0 30px rgba(255,75,138,.7),0 0 60px rgba(255,75,138,.4),inset 0 -4px 0 rgba(0,0,0,.2)}
-    50%{box-shadow:0 0 50px rgba(255,75,138,1),0 0 100px rgba(255,75,138,.6),inset 0 -4px 0 rgba(0,0,0,.2)}
-  }
-  @keyframes btnShine { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-    /* ===== LOVE SCREEN ===== */
-  #loveScreen { position:fixed; inset:0; display:flex; align-items:center;
-    justify-content:center; z-index:50; opacity:0; pointer-events:none;
-    transition:opacity 1.5s ease;
-    background:linear-gradient(160deg,#2a0a1e 0%,#4a1530 50%,#2a0a1e 100%); }
-  #loveScreen.active { opacity:1; pointer-events:auto; }
-  #heartBg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
-  .floating-heart { position:absolute; bottom:-50px; opacity:0;
-    animation:floatHeart linear infinite;
-    filter:drop-shadow(0 0 10px rgba(255,100,150,.8)); }
-  @keyframes floatHeart {
-    0%{transform:translateY(0) rotate(0);opacity:0}
-    10%{opacity:.9} 90%{opacity:.9}
-    100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-  }
-  #loveTextContent { position:relative; z-index:2; max-width:90%; text-align:center;
-    font-family:'Dancing Script',cursive; font-size:clamp(26px,7vw,54px);
-    font-weight:700; color:#fff; line-height:1.5; padding:20px;
-    text-shadow:0 0 20px rgba(255,100,150,.9),0 0 40px rgba(255,100,150,.6),0 0 80px rgba(255,100,150,.3);
-    opacity:0; transform:scale(.8); transition:opacity .4s ease,transform .4s ease; }
-  #loveTextContent.show { opacity:1; transform:scale(1); }
+button,.nut{font:700 13px 'Be Vietnam Pro',sans-serif;color:var(--chu);background:#ffffff14;border:1px solid var(--vien);border-radius:30px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .12s,filter .2s}
+.nut,#ok,button.on,.the>button:last-child{background:linear-gradient(180deg,#ffb02e,#ff6a00);color:#2a0d00;border-color:#ffd27a;box-shadow:inset 0 1px 0 #fff8,0 3px 10px #ff6a0055;text-shadow:none}
+button:hover,.nut:hover{filter:brightness(1.2)}
+button:active,.nut:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible,.nut:focus-visible{outline:3px solid #fff}
+input,select,textarea{font:14px 'Be Vietnam Pro',sans-serif;width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--vien);background:#12061ccc;color:var(--chu)}
 
-  /* ===== FINAL TEXT ===== */
-  #finalTextOverlay { position:fixed; inset:0; display:flex; align-items:center;
-    justify-content:center; z-index:40; pointer-events:none; opacity:0;
-    transition:opacity 2s ease; }
-  #finalTextOverlay.show { opacity:1; }
-  #finalTextOverlay .final-text { font-family:'Dancing Script',cursive;
-    font-size:clamp(60px,15vw,140px); font-weight:700; color:#fff; text-align:center;
-    text-shadow:0 0 30px rgba(255,100,150,1),0 0 60px rgba(255,100,150,.8),
-      0 0 100px rgba(255,100,150,.5),0 0 150px rgba(255,100,150,.3);
-    animation:finalPulse 2s ease-in-out infinite; }
-  @keyframes finalPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+#cong{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle,#3b1757,#08020d 75%);transition:opacity .8s}
+.hop{width:100%;max-width:330px;background:#2c1440;border:1px solid var(--cam);border-radius:22px;padding:22px;text-align:center}
+.bi{font-size:64px}
+canvas{width:100%;border-radius:12px;margin:12px 0;background:#12061c}
+#nhap{text-align:center;font-size:18px}
+.hang{display:flex;gap:8px;margin-top:10px}.hang>*{flex:1}
+#bao{min-height:22px;margin-top:8px;color:var(--vang)}
+#thanh{height:8px;background:#12061c;border-radius:9px;overflow:hidden;display:none}
+#thanh i{display:block;height:100%;width:0;background:var(--cam);transition:width 2s}
+
+header{text-align:center;padding:26px 16px 10px}
+#logo{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;border:3px solid var(--vang);box-shadow:0 0 22px var(--cam);display:flex;align-items:center;justify-content:center;font-size:66px;overflow:hidden;animation:xoay 8s linear infinite}
+#logo img{width:100%;height:100%;object-fit:cover}
+@keyframes xoay{to{transform:rotate(360deg)}}
+h1{font-size:clamp(40px,11vw,70px);color:var(--vang);text-shadow:0 0 14px var(--cam),3px 3px 0 #000}
+header p{font-size:13px}.day{display:none}
+.khung,.the,.hd details{background:var(--the);border:1px solid var(--vien);border-radius:16px}
+.boc{max-width:900px;margin:10px auto;padding:0 14px}
+.khung{padding:12px 14px}
+#tke{display:flex;justify-content:space-around;text-align:center;font-size:12px}#tke b{display:block;font-size:20px;color:var(--vang)}
+#hot{display:flex;align-items:center;gap:12px}#hot>span{font-size:56px}#hot div{flex:1;font-size:13px}
+.loc{display:flex;gap:8px;margin-top:8px}.loc button{flex:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}nav button{flex:none}
+
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;max-width:900px;margin:auto;padding:0 14px}
+main>p{grid-column:1/-1;text-align:center}
+.the{position:relative;display:grid;grid-template-columns:64px 1fr 1fr;column-gap:10px;align-items:center;padding:12px;transition:transform .15s}
+.the .ic,.the>img{grid-column:1;grid-row:1/4;font-size:62px}
+.the>img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.the h2{grid-column:2/4;font-size:19px;color:var(--vang);padding-right:30px}
+.the p{grid-column:2/4;font-size:12px;margin:2px 0 8px}
+.the p b{color:var(--vang);margin-right:6px}.the p i{background:#e0245e;border-radius:9px;padding:0 6px;margin-right:6px;font-style:normal;color:#fff}
+.the .phu{grid-column:2}.the>:last-child{grid-column:3;text-align:center}
+.the .tim{position:absolute;top:8px;right:8px;background:none;border:0;padding:0;font-size:28px}
+.luoi main{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.luoi .the{display:flex;flex-direction:column;gap:6px;text-align:center}
+.luoi .the h2{padding:0}.luoi .the>:last-child,.luoi .phu{width:100%}
+
+.hd{max-width:900px;margin:12px auto;padding:0 14px}.hd details{padding:11px 14px;margin-top:6px;font-size:13px}.hd summary{cursor:pointer;font-weight:700}
+footer{text-align:center;padding:14px;font-size:12px}
+#dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:20;display:flex;width:min(420px,94%);background:#1d0b2bee;border:1px solid var(--vien);border-radius:22px;padding:6px}
+[data-nen=trong] #dock{background:#0006}
+#dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-size:11px;padding:4px}#dock .i3{font-size:30px}
+dialog{margin:auto;width:calc(100% - 32px);max-width:360px;max-height:85vh;background:#24103a;color:var(--chu);border:1px solid var(--cam);border-radius:22px;padding:20px;text-align:center}
+[data-nen=trong] dialog{background:#1d0b2bb3}
+dialog::backdrop{background:#0007}
+dialog p,dialog label{display:block;margin:10px 0}
+.ds-nut{display:grid;gap:8px;margin:12px 0}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.bay{position:absolute;left:-60px;font-size:26px;animation:bay linear infinite}
+@keyframes bay{50%{transform:translate(55vw,-50px)}100%{transform:translate(120vw,20px)}}
+.suong{position:fixed;bottom:-80px;left:-50%;width:200%;height:200px;pointer-events:none;background:radial-gradient(ellipse at 40% 60%,#c9b6ff33,transparent 55%)}
+.tia{position:fixed;z-index:30;pointer-events:none;animation:no .7s ease-out forwards}
+@keyframes no{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+#cuon{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--vang);transform-origin:left;transform:scaleX(0);z-index:30}
+#bt{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--vang);color:#1a0b26;text-shadow:none;padding:9px 16px;border-radius:30px;font-weight:700;font-size:13px;z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+#bt.hien{opacity:1}
+#san{position:relative;height:240px;background:#0c0316;border-radius:14px;margin:10px 0;overflow:hidden}
+#muc{position:absolute;font-size:52px;background:none;border:0;padding:0}
+.nhe #fx,.nhe .suong,.nhe #nen{display:none}
+.nhe *{animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#fx{display:none}}
+#qt{display:none;position:fixed;inset:0;z-index:32;overflow:auto;background:#14071f;padding:16px 14px 40px;text-shadow:none}
+#qt.mo{display:block}
+#qt>div{max-width:560px;margin:auto}
+#qt section{border:1px solid #ffffff2a;border-radius:16px;padding:12px;margin-top:12px;display:grid;gap:8px}
+.dong{display:flex;gap:6px;align-items:center}.dong span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
+<video id="nen" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+<div id="cuon"></div>
+<div id="bt" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gc" cx=".35" cy=".3" r=".8"><stop stop-color="#ffd76a"/><stop offset=".45" stop-color="#ff7a00"/><stop offset="1" stop-color="#7a2400"/></radialGradient>
+<radialGradient id="gt" cx=".35" cy=".25" r=".85"><stop stop-color="#b56cff"/><stop offset=".55" stop-color="#4b1678"/><stop offset="1" stop-color="#16042a"/></radialGradient>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffcf40"/><stop offset=".55" stop-color="#c77d00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+</defs></svg>
 
-<div id="intro">
-  <div class="stars" id="stars"></div>
-  <div class="intro-subtitle">Có điều này anh muốn nói với em...</div>
-  <button id="startBtn">💖 Nhấn Vào Đây 💖</button>
+<div id="cong">
+  <div class="hop">
+    <div class="bi" data-ic="bingo"></div>
+    <h2>Xác minh bạn không phải ma</h2>
+    <canvas id="cv" width="280" height="90" aria-label="Mã captcha"></canvas>
+    <input id="nhap" placeholder="Nhập mã ở trên" autocomplete="off" autocapitalize="characters" maxlength="5">
+    <div class="hang">
+      <button onclick="taoMa()">Đổi mã</button>
+      <button id="ok" onclick="kiemTra()">Xác minh</button>
+    </div>
+    <p id="bao" role="status"></p>
+    <div id="thanh"><i></i></div>
+  </div>
 </div>
 
-<div id="loveScreen">
-  <div id="heartBg"></div>
-  <div id="loveTextContent"></div>
+<div id="fx"></div>
+<div class="suong"></div>
+
+<header>
+  <div id="logo" data-ic="bingo"></div>
+  <h1>PUMPKIN KG</h1>
+  <p>Kho mod ma ám, tải về trước khi trăng lặn</p>
+  <div class="day"><span data-ic="bingo"></span><span data-ic="nen"></span><span data-ic="bingo"></span><span data-ic="nen"></span><span data-ic="bingo"></span></div>
+  <p id="dem" class="ma"></p>
+</header>
+<div class="boc khung" id="tb" style="display:none;text-align:center"></div>
+<div class="boc khung" id="tke"></div>
+<div class="boc khung" id="hot"></div>
+<div class="boc">
+  <input id="tim" placeholder="Tìm mod..." oninput="ve()">
+  <div class="loc"><button id="sx" onclick="sapXep()">Sắp xếp A–Z</button><button id="kieu" onclick="doiKieu()">Dạng lưới</button></div>
+  <nav id="loc"></nav>
 </div>
-
-<div id="finalTextOverlay">
-  <div class="final-text">Anh Yêu Em</div>
+<main id="ds"></main>
+<section class="hd">
+  <h2>Cách cài mod</h2>
+  <details><summary>Minecraft mod và shader</summary><p>Cài trình nạp mod đúng phiên bản game, rồi chép mod vào thư mục mods, shader vào thư mục shaderpacks.</p></details>
+  <details><summary>Map và skin</summary><p>Giải nén map vào thư mục saves. Skin thì chọn trong phần đổi skin của game.</p></details>
+  <details><summary>Lưu ý an toàn</summary><p>Hãy sao lưu dữ liệu game trước khi cài. Không chạy file lạ đuôi .exe hoặc .apk mà bạn không rõ nguồn.</p></details>
+</section>
+<dialog id="ct"></dialog>
+<div id="qt"></div>
+<div id="dock">
+  <button onclick="taiKhoan()"><span data-ic="mu"></span>Tài khoản</button>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span data-ic="len"></span>Lên đầu</button>
+  <button onclick="moNen()"><span data-ic="trang"></span>Nền</button>
+  <button onclick="choiGame()"><span data-ic="ma"></span>Game</button>
+  <button onclick="moThem()"><span data-ic="bingo"></span>Thêm</button>
+  <button onclick="amThanh()"><span id="am" data-ic="tat"></span>Âm thanh</button>
 </div>
+<footer>PUMPKIN KG © 2026</footer>
 
-<!-- Nhạc nền: nhớ đổi tên file nhạc thành music.mp3 -->
-<audio id="bgMusic" loop preload="auto">
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-  /* ============================================================
-   PHẦN 4: Khởi tạo + Âm thanh (Link Online) + Câu tỏ tình
-   ============================================================ */
-
-// ⚠️ DÁN LINK MP3 CỦA BẠN VÀO GIỮA 2 DẤU NGOẶC KÉP DƯỚI ĐÂY:
-const MUSIC_URL = "music.mp3"; 
-
-if (!CanvasRenderingContext2D.prototype.roundRect) {
-  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r) {
-    if (typeof r === 'number') r = [r,r,r,r];
-    this.beginPath();
-    this.moveTo(x+r[0],y);
-    this.lineTo(x+w-r[1],y); this.quadraticCurveTo(x+w,y,x+w,y+r[1]);
-    this.lineTo(x+w,y+h-r[2]); this.quadraticCurveTo(x+w,y+h,x+w-r[2],y+h);
-    this.lineTo(x+r[3],y+h); this.quadraticCurveTo(x,y+h,x,y+h-r[3]);
-    this.lineTo(x,y+r[0]); this.quadraticCurveTo(x,y,x+r[0],y);
-    this.closePath(); return this;
-  };
+// DÁN THÔNG TIN FIREBASE CỦA BẠN VÀO ĐÂY
+const FIREBASE={
+  apiKey:"AIzaSyDYdmmAJPeVvla8NufkH4zyPh91e3FJspE",
+  authDomain:"pumkin-4bf7f.firebaseapp.com",
+  databaseURL:"https://pumkin-4bf7f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"pumkin-4bf7f",
+  appId:"1:707737470120:web:a18bcd85067632dd31ae9d"
+};
+// Bộ icon 3D tự vẽ
+const HINH={
+ cuoc:"M18 34Q50 8 82 34L76 40Q62 30 55 31L55 80H45V31Q38 30 24 40Z",
+ trang:"M62 18A33 33 0 1 0 82 66A27 27 0 0 1 62 18Z",
+ mu:"M50 14L66 62H84Q86 76 50 76T16 62H34Z",
+ so:"M50 18C28 18 20 34 22 48Q23 58 34 62V78H42V70H46V78H54V70H58V78H66V62Q77 58 78 48C80 34 72 18 50 18ZM37 40a8 8 0 1 0 .1 0ZM63 40a8 8 0 1 0 .1 0Z",
+ mo:"M28 80V40Q28 18 50 18T72 40V80ZM46 32V42H38V50H46V66H54V50H62V42H54V32Z",
+ lau:"M18 80V30H24V38H30V30H36V48H42V22L50 12L58 22V48H64V30H70V38H76V30H82V80H57V66Q50 56 43 66V80Z",
+ soi:"M24 80L34 52L28 20L46 36H54L72 20L66 52L76 80L50 68Z",
+ mau:"M50 18C28 18 16 34 18 52S38 82 52 78C62 74 50 64 60 60S84 62 82 46S70 18 50 18ZM34 40a6 6 0 1 0 .1 0ZM50 29a6 6 0 1 0 .1 0ZM66 36a6 6 0 1 0 .1 0Z",
+ tim:"M50 80C10 54 16 22 34 22Q45 22 50 34Q55 22 66 22C84 22 90 54 50 80Z",
+ loa:"M20 40H34L52 24V76L34 60H20ZM60 36Q72 50 60 64L65 69Q84 50 65 31Z",
+ tat:"M20 40H34L52 24V76L34 60H20ZM60 40L66 34L74 44L82 34L88 40L80 50L88 60L82 66L74 56L66 66L60 60L68 50Z",
+ len:"M50 18L80 50H62V80H38V50H20Z"
+};
+function ic(t){
+  let r;
+  if(t=="bingo")r=`<path d="M46 26Q44 8 62 6L64 14Q54 16 56 28Z" fill="#3f7d20"/><ellipse cx="30" cy="58" rx="24" ry="32" fill="url(#gc)"/><ellipse cx="70" cy="58" rx="24" ry="32" fill="url(#gc)"/><ellipse cx="50" cy="59" rx="28" ry="35" fill="url(#gc)"/><path d="M28 47L43 50L36 37ZM72 47L57 50L64 37ZM22 64Q50 80 78 64Q70 90 50 86Q30 90 22 64Z" fill="#2a0a00" stroke="#ffc233" stroke-width="2"/><ellipse cx="37" cy="33" rx="9" ry="4" fill="#fff" opacity=".45"/>`;
+  else if(t=="doi")r=`<path d="M50 38L56 28L58 40Q76 20 98 30Q86 40 88 58Q76 50 70 64Q62 54 50 70Q38 54 30 64Q24 50 12 58Q14 40 2 30Q24 20 42 40L44 28Z" fill="url(#gt)" stroke="#c99bff" stroke-width="2"/><circle cx="45" cy="44" r="3" fill="#ffc233"/><circle cx="55" cy="44" r="3" fill="#ffc233"/>`;
+  else if(t=="ma")r=`<path d="M18 90V44C18 2 82 2 82 44V90L69 80L60 90L50 80L40 90L31 80Z" fill="#f4ecff" stroke="#a98bd0" stroke-width="3"/><ellipse cx="38" cy="42" rx="6" ry="9" fill="#1a0b26"/><ellipse cx="62" cy="42" rx="6" ry="9" fill="#1a0b26"/><ellipse cx="50" cy="62" rx="7" ry="9" fill="#1a0b26"/>`;
+  else if(t=="nen")r=`<rect x="36" y="42" width="28" height="50" rx="6" fill="url(#gv)"/><path d="M50 6Q68 28 50 40Q32 28 50 6Z" fill="url(#gc)"/>`;
+  else{const d=HINH[t]||HINH.trang;
+    r=`<rect x="5" y="9" width="90" height="88" rx="26" fill="#14031f"/><rect x="5" y="3" width="90" height="88" rx="26" fill="url(#gt)" stroke="url(#gv)" stroke-width="4"/><path d="${d}" fill="#3a1500" fill-rule="evenodd" transform="translate(0 4)"/><path d="${d}" fill="url(#gv)" fill-rule="evenodd" stroke="#fff6c4" stroke-width="1"/><path d="M12 30Q14 8 36 8H64Q84 8 88 26Q50 22 12 44Z" fill="#fff" opacity=".18"/>`}
+  return `<svg class="i3" viewBox="0 0 100 100" aria-hidden="true">${r}</svg>`;
 }
-
-const intro = document.getElementById('intro');
-const loveScreen = document.getElementById('loveScreen');
-const loveTextEl = document.getElementById('loveTextContent');
-const heartBg = document.getElementById('heartBg');
-const finalTextOverlay = document.getElementById('finalTextOverlay');
-const startBtn = document.getElementById('startBtn');
-const bgMusic = document.getElementById('bgMusic');
-
-// Tạo sao
-const starsEl = document.getElementById('stars');
-for (let i = 0; i < 70; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  s.style.left = Math.random()*100+'%';
-  s.style.top = Math.random()*100+'%';
-  const sz = Math.random()*3+1;
-  s.style.width = s.style.height = sz+'px';
-  s.style.animationDelay = Math.random()*2+'s';
-  starsEl.appendChild(s);
-}
-
-// Text-to-speech
-let viVoice = null;
-function loadVoices() {
-  const voices = speechSynthesis.getVoices();
-  viVoice = voices.find(v => v.lang === 'vi-VN' && /male|nam/i.test(v.name)) ||
-            voices.find(v => v.lang === 'vi-VN') ||
-            voices.find(v => v.lang && v.lang.startsWith('vi')) || null;
-}
-if ('speechSynthesis' in window) {
-  speechSynthesis.onvoiceschanged = loadVoices;
-  loadVoices();
-}
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN';
-  if (viVoice) u.voice = viVoice;
-  u.rate = 1.0; u.pitch = 1.05; u.volume = 1;
-  speechSynthesis.speak(u);
-}
-
-// Trái tim bay nền
-function spawnHeart() {
-  const h = document.createElement('div');
-  h.className = 'floating-heart';
-  const emojis = ['💖','💗','💕','💘','❤️','💝','🌹'];
-  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-  h.style.left = Math.random()*100+'%';
-  h.style.fontSize = (16+Math.random()*26)+'px';
-  h.style.animationDuration = (6+Math.random()*6)+'s';
-  h.style.animationDelay = Math.random()*3+'s';
-  heartBg.appendChild(h);
-  setTimeout(() => h.remove(), 15000);
-}
-let heartInterval = null;
-function startHeartBg() {
-  if (heartInterval) return;
-  for (let i = 0; i < 15; i++) spawnHeart();
-  heartInterval = setInterval(spawnHeart, 400);
-}
-
-// Chuỗi câu tỏ tình ban đầu
-const textSequence = [
-  { text: 'Bích Tuyền ơi', duration: 2000 },
-  { text: 'Em là người phụ nữ đẹp nhất trên thế giới này', duration: 3000 },
-  { text: 'Em vừa dễ thương, xinh đẹp, tốt bụng em là người phụ nữ tuyệt vời', duration: 5000 },
-  { text: 'Vợ ơi! Anh Yêu Em', duration: 2000 }
+// DÁN LINK LOGO CỦA BẠN VÀO GIỮA HAI DẤU NHÁY
+let LOGO="bingo.png";
+// DÁN LINK VIDEO NỀN VÀO ĐÂY (link trực tiếp đuôi .mp4 hoặc .webm, hoặc tên file cùng thư mục)
+let VIDEO="nen1.mp4";
+// DÁN CẤU HÌNH XUẤT TỪ TRANG ADMIN VÀO ĐÂY (thay chữ null) để mọi người cùng thấy
+const CAUHINH=null;
+// NHẬP TÊN FILE NHẠC VÀO ĐÂY, ví dụ "nhac.mp3" (để trống thì dùng tiếng ma mị có sẵn)
+let NHAC="music.mp3";
+// THÊM MOD CỦA BẠN Ở ĐÂY: tên, loại, biểu tượng, mô tả, link tải, link ảnh (không bắt buộc)
+const MODS=[
+ ["Bí Ngô Craft","Minecraft","cuoc","Thêm giáp bí ngô và quái đêm.",""],
+ ["Shader Đêm Ma","Minecraft","trang","Trăng cam, sương mù dày.",""],
+ ["Skin Phù Thủy","Skin","mu","Bộ skin phù thủy 6 màu.",""],
+ ["Skin Bộ Xương","Skin","so","Skin phát sáng trong tối.",""],
+ ["Map Nghĩa Địa","Map","mo","Bản đồ sinh tồn kinh dị.",""],
+ ["Map Lâu Đài Dơi","Map","lau","Giải đố trong lâu đài cổ.",""],
+ ["Tiếng Hú Đêm","Âm thanh","soi","Gói âm thanh rùng rợn.",""],
+ ["Giao Diện Cam","Giao diện","mau","Menu game tông Halloween.",""]
 ];
-
-async function showTextLine(text, duration) {
-  loveTextEl.style.fontSize = 'clamp(26px, 7vw, 54px)';
-  loveTextEl.style.lineHeight = '1.5';
-  loveTextEl.style.whiteSpace = 'normal';
-  loveTextEl.textContent = text;
-  loveTextEl.classList.remove('show');
-  void loveTextEl.offsetWidth;
-  loveTextEl.classList.add('show');
-  setTimeout(() => speak(text), 100);
-  await new Promise(r => setTimeout(r, Math.max(200, duration - 400)));
-  loveTextEl.classList.remove('show');
-  await new Promise(r => setTimeout(r, 400));
-  await new Promise(r => setTimeout(r, 200));
+let loai="Tất cả",az=false;
+const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const luu=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let thich=[];
+try{thich=JSON.parse(localStorage.getItem("pkg-thich"))||[]}catch(e){}
+const $=id=>document.getElementById(id);
+const nutTai=m=>m[4]?`<a class="nut" href="${m[4]}" download>Tải mod</a>`:`<button onclick="this.textContent='Chưa có link tải'">Tải mod</button>`;
+// Áp dụng cấu hình đã lưu
+const sach=v=>{v=String(v??"").replace(/[<>"'`]/g,"").trim();return /^(javascript|data):/i.test(v)?"":v};
+let batDN=false,tbao="";
+function nap(c){
+  if(!c||!Array.isArray(c.mods))return false;
+  MODS.splice(0,MODS.length,...c.mods.map(m=>[0,1,2,3,4,5].map(i=>sach(m[i]))));
+  LOGO=sach(c.logo);VIDEO=sach(c.video);tbao=sach(c.tbao);batDN=!!c.batDN;NHAC=sach(c.nhac)||NHAC;return true;
 }
-
-async function runTextSequence() {
-  await new Promise(r => setTimeout(r, 800));
-  for (const item of textSequence) {
-    await showTextLine(item.text, item.duration);
-  }
-  await new Promise(r => setTimeout(r, 500));
-  runLovePoetry(); // Chuyển sang phần thơ tình
+nap(doc("pkg-cfg",CAUHINH));
+function thongKe(){$("tke").innerHTML=[[MODS.length,"Mod"],[new Set(MODS.map(m=>m[1])).size,"Thể loại"],[thich.length,"Yêu thích"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}
+function ve(){
+  const q=$("tim").value.toLowerCase();
+  const l=MODS.filter(m=>(loai=="Tất cả"||m[1]==loai||(loai=="Yêu thích"&&thich.includes(m[0])))&&m[0].toLowerCase().includes(q));
+  if(az)l.sort((a,b)=>a[0].localeCompare(b[0],"vi"));
+  thongKe();
+  $("ds").innerHTML=l.map(m=>{const i=MODS.indexOf(m);return `<article class="the"><button class="tim" onclick="yeu(${i})" aria-label="Yêu thích"><span style="opacity:${thich.includes(m[0])?1:.35}">${ic("tim")}</span></button>`+
+   (m[5]?`<img src="${m[5]}" alt="${m[0]}">`:`<div class="ic">${ic(m[2])}</div>`)+
+   `<h2>${m[0]}</h2><p><b>${m[1]}</b>${i>5?"<i>Mới</i>":""}${m[3]}</p><button class="phu" onclick="xem(${i})">Chi tiết</button>${nutTai(m)}</article>`}).join("")||"<p>Chưa có mod nào ở đây.</p>";
 }
-
-// Fade in nhạc mượt mà
-function fadeInMusic(targetVol, duration) {
-  if (!bgMusic || bgMusic.error) return;
-  bgMusic.volume = 0;
-  const steps = 50;
-  const stepTime = duration / steps;
-  const volStep = targetVol / steps;
-  let step = 0;
-  const timer = setInterval(() => {
-    step++;
-    if (bgMusic.paused) { clearInterval(timer); return; }
-    bgMusic.volume = Math.min(targetVol, bgMusic.volume + volStep);
-    if (step >= steps) {
-      clearInterval(timer);
-      bgMusic.volume = targetVol;
-    }
-  }, stepTime);
+function yeu(i){
+  const t=MODS[i][0];thich=thich.includes(t)?thich.filter(x=>x!=t):[...thich,t];
+  try{localStorage.setItem("pkg-thich",JSON.stringify(thich))}catch(e){}
+  ve();
 }
+function xem(i){
+  const m=MODS[i];
+  $("ct").innerHTML=`<div style="font-size:90px">${ic(m[2])}</div><h2>${m[0]}</h2><p>Loại: ${m[1]}<br>${m[3]}</p>${nutTai(m)} <button onclick="$('ct').close()">Đóng</button>`;
+  if(!$("ct").open)$("ct").showModal();
+}
+function veLoai(){
+  $("loc").innerHTML="";
+  ["Tất cả",...new Set(MODS.map(m=>m[1])),"Yêu thích"].forEach(t=>{
+    const b=document.createElement("button");b.textContent=t;if(t==loai)b.className="on";
+    b.onclick=()=>{loai=t;veLoai();ve()};$("loc").appendChild(b);
+  });
+}
+veLoai();
+ve();
 
-// Nút bắt đầu
-startBtn.addEventListener('click', () => {
-  // Gán link nhạc online vào thẻ audio
-  if (MUSIC_URL && MUSIC_URL.startsWith('http')) {
-    bgMusic.src = MUSIC_URL;
-    bgMusic.load(); // Tải lại để nhận link mới
-  }
+let ma="";
+function taoMa(){
+  const c=$("cv").getContext("2d"),s="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=n=>Math.random()*n;
+  ma="";c.clearRect(0,0,280,90);
+  for(let i=0;i<6;i++){c.strokeStyle="#ff7a0066";c.beginPath();c.moveTo(r(280),r(90));c.lineTo(r(280),r(90));c.stroke()}
+  for(let i=0;i<5;i++){const k=s[Math.floor(r(s.length))];ma+=k;c.save();c.translate(35+i*50,58);c.rotate(r(.7)-.35);
+    c.fillStyle=i%2?"#ffc233":"#ff7a00";c.font="bold 42px monospace";c.fillText(k,-12,0);c.restore()}
+  $("nhap").value="";
+}
+function kiemTra(){
+  if($("nhap").value.trim().toUpperCase()!==ma){taoMa();$("bao").textContent="Sai mã rồi, hãy nhập mã mới.";return}
+  $("ok").disabled=true;$("bao").textContent="Đúng rồi! Đang mở cổng...";
+  $("thanh").style.display="block";setTimeout(()=>$("thanh").firstChild.style.width="100%",50);
+  setTimeout(()=>{$("cong").style.opacity=0;setTimeout(()=>$("cong").remove(),800)},2100);
+}
+$("nhap").addEventListener("keydown",e=>{if(e.key=="Enter")kiemTra()});
+taoMa();
 
-  // Phát nhạc
-  const playPromise = bgMusic.play();
-  if (playPromise !== undefined) {
-    playPromise
-      .then(() => fadeInMusic(0.4, 2000))
-      .catch(e => {
-        console.log('Không phát được nhạc từ link, dùng nhạc dự phòng:', e);
-        if (typeof startSynthMusic === 'function') startSynthMusic();
-      });
-  }
-
-  intro.classList.add('fade-out');
-  setTimeout(() => {
-    loveScreen.classList.add('active');
-    startHeartBg();
-    runTextSequence();
-  }, 800);
+["doi","doi","ma","doi","bingo","ma"].forEach((e,i)=>{
+  const d=document.createElement("span");d.className="bay";d.innerHTML=ic(e);
+  d.style.top=(8+i*15)+"%";d.style.animationDuration=(9+i*2)+"s";d.style.animationDelay=(i*1.7)+"s";$("fx").appendChild(d);
 });
-  /* ============================================================
-   PHẦN 5: Thơ tình yêu + Kết thúc + Nhạc dự phòng
-   ============================================================ */
 
-// 4 bài thơ (mỗi bài hiện 10 giây)
-const lovePoems = [
-  {
-    text: 'Bích Tuyền ơi, em có biết không?\nMỗi ngày qua anh thầm mong\nĐược nhìn thấy nụ cười em tỏa nắng\nLà niềm vui lớn nhất đời anh',
-    duration: 10000
-  },
-  {
-    text: 'Anh không giàu, không giỏi hơn ai\nNhưng có một trái tim yêu em thật thà\nDẫu thế giới ngoài kia có đổi thay\nAnh vẫn là bờ vai cho em tựa',
-    duration: 10000
-  },
-  {
-    text: 'Từ ngày có em, đời anh đổi thay\nMỗi sớm mai thức giấc thấy yêu đời\nEm là lý do anh cố gắng mỗi ngày\nEm là giấc mơ đẹp nhất cuộc đời',
-    duration: 10000
-  },
-  {
-    text: 'Nếu có một điều ước, anh chỉ ước một điều\nĐược nắm tay em đi hết quãng đường dài\nĐược cùng em già đi qua năm tháng\nĐược gọi em là vợ, cả đời này thôi',
-    duration: 10000
+if(LOGO){const g=new Image();g.alt="Logo PUMPKIN KG";g.onload=()=>$("logo").replaceChildren(g);g.src=LOGO}
+
+// Đếm ngược tới Halloween
+const nay=new Date();let hw=new Date(nay.getFullYear(),9,31);
+if(nay>new Date(nay.getFullYear(),10,1))hw.setFullYear(hw.getFullYear()+1);
+const con=Math.ceil((hw-nay)/864e5);
+$("dem").textContent=con>0?`Còn ${con} ngày nữa đến Halloween`:"Hôm nay là Halloween!";
+
+// Chạm màn hình bắn bí ngô
+addEventListener("click",e=>{
+  if($("cong")||e.target.closest("button,a,input,summary,dialog"))return;
+  for(let i=0;i<7;i++){const d=document.createElement("span");d.className="tia";d.innerHTML=ic(i%2?"bingo":"doi");d.style.fontSize="28px";
+    d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";
+    d.style.setProperty("--x",(Math.random()*160-80)+"px");d.style.setProperty("--y",(Math.random()*160-80)+"px");
+    document.body.appendChild(d);setTimeout(()=>d.remove(),700)}
+});
+
+// Tiếng gió ma, tự tạo nên không cần file nhạc
+let ac,bat=false;
+const bai=new Audio();bai.loop=true;
+function amThanh(){
+  if(NHAC){
+    if(ac){ac.suspend()}
+    if(bai.getAttribute("src")!=NHAC)bai.src=NHAC;
+    if(bai.paused)bai.play().then(()=>$("am").innerHTML=ic("loa")).catch(()=>bao("Không phát được nhạc, kiểm tra tên file"));
+    else{bai.pause();$("am").innerHTML=ic("tat")}
+    return;
   }
-];
-
-async function showPoemLine(text, duration) {
-  loveTextEl.style.fontSize = 'clamp(20px, 5.5vw, 40px)';
-  loveTextEl.style.lineHeight = '1.7';
-  loveTextEl.style.whiteSpace = 'pre-line';
-  loveTextEl.textContent = text;
-  loveTextEl.classList.remove('show');
-  void loveTextEl.offsetWidth;
-  loveTextEl.classList.add('show');
-  setTimeout(() => speak(text.replace(/\n/g, '. ')), 150);
-  await new Promise(r => setTimeout(r, duration - 500));
-  loveTextEl.classList.remove('show');
-  await new Promise(r => setTimeout(r, 500));
+  if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    const g=ac.createGain();g.gain.value=.04;g.connect(ac.destination);
+    [110,116.5,220].forEach((f,i)=>{const o=ac.createOscillator(),l=ac.createOscillator(),d=ac.createGain();
+      o.frequency.value=f;l.frequency.value=.1+i*.07;d.gain.value=8;l.connect(d);d.connect(o.frequency);o.connect(g);o.start();l.start()});
+  }
+  bat=!bat;bat?ac.resume():ac.suspend();
+  $("am").innerHTML=ic(bat?"loa":"tat");
 }
 
-async function runLovePoetry() {
-  // Tăng mật độ trái tim rơi
-  if (heartInterval) clearInterval(heartInterval);
-  heartInterval = setInterval(spawnHeart, 250);
+document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
 
-  await new Promise(r => setTimeout(r, 500));
-  for (const poem of lovePoems) {
-    await showPoemLine(poem.text, poem.duration);
-  }
-  
-  // Kết thúc
-  await new Promise(r => setTimeout(r, 400));
-  loveTextEl.classList.remove('show');
-  await new Promise(r => setTimeout(r, 500));
-  loveTextEl.style.display = 'none';
+// Thẻ mod nghiêng 3D theo ngón tay / chuột
+let cu;
+const thoi=()=>{if(cu)cu.style.transform="";cu=null};
+$("ds").addEventListener("pointermove",e=>{
+  const t=e.target.closest(".the");if(t!==cu)thoi();if(!t)return;cu=t;
+  const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  t.style.transform=`perspective(600px) rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`;
+});
+["pointerleave","pointerup","pointercancel"].forEach(n=>$("ds").addEventListener(n,thoi));
 
-  loveScreen.style.background = 'linear-gradient(160deg,#1a0a1e 0%,#2a0a1e 50%,#1a0a1e 100%)';
-  finalTextOverlay.classList.add('show');
-  speak('Anh yêu em');
-  burstHearts();
+function bao(t){const b=$("bt");b.textContent=t;b.classList.add("hien");clearTimeout(b.h);b.h=setTimeout(()=>b.classList.remove("hien"),2200)}
+
+// Video nền tự lặp lại
+const vd=$("nen");
+let kieuNen="cam";
+const phat=()=>{if(VIDEO&&kieuNen!="cam"&&!document.hidden&&!document.body.classList.contains("nhe"))vd.play().catch(()=>{});else vd.pause()};
+if(VIDEO){vd.muted=true;vd.onerror=()=>bao("Không tải được video, hãy kiểm tra link");vd.src=VIDEO}
+document.addEventListener("visibilitychange",()=>phat());
+addEventListener("touchstart",phat,{once:true});
+
+function cheDoNhe(on=!document.body.classList.contains("nhe")){
+  document.body.classList.toggle("nhe",on);
+  if($("nhe"))$("nhe").textContent=on?"Tắt chế độ nhẹ":"Bật chế độ nhẹ";
+  phat();
+  try{localStorage.setItem("pkg-nhe",on?"1":"")}catch(e){}
+}
+try{if(localStorage.getItem("pkg-nhe"))cheDoNhe(true)}catch(e){}
+
+let cho=false;
+addEventListener("scroll",()=>{if(cho)return;cho=true;requestAnimationFrame(()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("cuon").style.transform=`scaleX(${h>0?scrollY/h:0})`;cho=false})},{passive:true});
+
+function ngauNhien(){xem(Math.floor(Math.random()*MODS.length))}
+async function chiaSe(){
+  try{
+    if(navigator.share)await navigator.share({title:"PUMPKIN KG",url:location.href});
+    else{await navigator.clipboard.writeText(location.href);bao("Đã chép link web")}
+  }catch(e){if(e.name!="AbortError")bao("Trình duyệt này chưa chia sẻ được")}
 }
 
-// Hiệu ứng bung tim
-function burstHearts() {
-  const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden';
-  document.body.appendChild(overlay);
-
-  const emojis = ['💖','💗','💕','💘','❤️','💝','🌹','💐'];
-  for (let i = 0; i < 50; i++) {
-    const h = document.createElement('div');
-    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-    const angle = (Math.PI * 2 * i) / 50 + Math.random() * 0.4;
-    const dist = 250 + Math.random() * 350;
-    h.style.cssText = `
-      position:absolute;left:50%;top:50%;
-      font-size:${20 + Math.random()*35}px;
-      transform:translate(-50%,-50%) scale(0.3);
-      transition:all ${2 + Math.random()*2.5}s cubic-bezier(0.05,0.9,0.2,1);
-      opacity:1;
-      filter:drop-shadow(0 0 8px rgba(255,100,150,0.9));
-    `;
-    overlay.appendChild(h);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        h.style.left = `calc(50% + ${Math.cos(angle) * dist}px)`;
-        h.style.top = `calc(50% + ${Math.sin(angle) * dist}px)`;
-        h.style.transform = `translate(-50%,-50%) rotate(${Math.random()*720-360}deg) scale(${0.8 + Math.random()*1.2})`;
-        h.style.opacity = '0';
-      });
-    });
-  }
-  setTimeout(() => overlay.remove(), 6000);
+let dongHo;
+function choiGame(){
+  let diem=0,giay=20;
+  $("ct").innerHTML=`<h2>Bắt ma</h2><p id="tt"></p><div id="san"><button id="muc" aria-label="Con ma">${ic("ma")}</button></div><button onclick="$('ct').close()">Đóng</button>`;
+  const muc=$("muc"),hien=()=>$("tt").textContent=`Điểm: ${diem} | Còn ${giay} giây`;
+  const chay=()=>{muc.style.left=Math.random()*75+"%";muc.style.top=Math.random()*75+"%"};
+  muc.onpointerdown=()=>{if(giay>0){diem++;hien();chay()}};
+  if(!$("ct").open)$("ct").showModal();hien();chay();
+  clearInterval(dongHo);
+  dongHo=setInterval(()=>{giay--;hien();
+    if(giay<=0){clearInterval(dongHo);muc.remove();
+      let kl=diem;try{kl=Math.max(diem,+localStorage.getItem("pkg-kl")||0);localStorage.setItem("pkg-kl",kl)}catch(e){}
+      $("tt").textContent=`Hết giờ! Bạn bắt được ${diem} con. Kỷ lục: ${kl}`}
+    else if(giay%2==0)chay()},1000);
 }
+$("ct").addEventListener("close",()=>clearInterval(dongHo));
 
-// ============================================================
-// NHẠC DỰ PHÒNG (Tự tạo bằng Web Audio - chạy khi mất file MP3)
-// ============================================================
-let audioCtx = null, synthStarted = false;
-function startSynthMusic() {
-  if (synthStarted) return;
-  synthStarted = true;
-  try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return; }
+// Chọn nền
+function chonNen(k){
+  if(k!="cam"&&!VIDEO){bao("Hãy dán link video vào const VIDEO trước");k="cam"}
+  kieuNen=k;document.body.dataset.nen=k;luu("pkg-nen",k);phat();
+  document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k==k));
+}
+function mo(h){$("ct").innerHTML=h+`<button onclick="$('ct').close()">Đóng</button>`;if(!$("ct").open)$("ct").showModal()}
+function moNen(){
+  mo(`<h2>Chọn nền</h2><div class="ds-nut">${[["cam","Nền mặc định (cam)"],["video","Nền video 1"],["trong","Nền trong suốt"]].map(x=>`<button data-k="${x[0]}" class="${x[0]==kieuNen?"on":""}" onclick="chonNen('${x[0]}')">${x[1]}</button>`).join("")}</div>
+  <label>Độ tối của nền video<input type="range" min="0" max="0.85" step="0.05" value="${doc("pkg-toi",.5)}" oninput="doToi(this.value)"></label>`);
+}
+function doToi(v){document.body.style.setProperty("--toi",v);luu("pkg-toi",+v)}
+function moThem(){
+  const g=doc("pkg-xem",[]).filter(i=>MODS[i]);
+  mo(`<h2>Thêm</h2><div class="ds-nut"><button onclick="ngauNhien()">Mod ngẫu nhiên</button><button onclick="boi()">Bói bí ngô</button><button onclick="yeuCau()">Yêu cầu mod</button><button onclick="chiaSe()">Chia sẻ web</button><button id="nhe" onclick="cheDoNhe()">${document.body.classList.contains("nhe")?"Tắt":"Bật"} chế độ nhẹ</button></div>
+  <p>Đã xem gần đây</p><div class="ds-nut">${g.map(i=>`<button onclick="xem(${i})">${MODS[i][0]}</button>`).join("")||"Chưa có"}</div>`);
+}
+function boi(){const q=["Đêm nay bạn sẽ đào trúng kim cương.","Một con ma đang khen skin của bạn.","Nhớ sao lưu thế giới trước khi cài mod.","Vận may lớn: map mới đang chờ bạn.","Coi chừng quái nổ sau lưng!"];
+  mo(`<div style="font-size:90px">${ic("bingo")}</div><h2>Lời bí ngô</h2><p>${q[Math.floor(Math.random()*q.length)]}</p>`)}
+function yeuCau(){mo(`<h2>Yêu cầu mod</h2><p>Viết tên mod bạn muốn, chép lại rồi gửi cho chủ web.</p><textarea id="yc" rows="3"></textarea><p><button class="on" onclick="chep($('yc').value)">Chép yêu cầu</button></p>`)}
+async function chep(t){if(!t)return bao("Chưa có nội dung để chép");try{await navigator.clipboard.writeText(t);bao("Đã chép")}catch(e){bao("Không chép được trên trình duyệt này")}}
 
-  const freq = {
-    C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,
-    C4:261.63,E4:329.63,G4:392,A4:440,
-    C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,
-    C6:1046.5,D6:1174.66,E6:1318.51,G2:98,A2:110,F2:87.31,
-    REST:0
+const xemGoc=xem;
+xem=i=>{if(!MODS[i])return;luu("pkg-xem",[i,...doc("pkg-xem",[]).filter(x=>x!=i)].slice(0,3));xemGoc(i);
+  if(MODS[i][4]){const b=document.createElement("button");b.textContent="Chép link tải";b.onclick=()=>chep(new URL(MODS[i][4],location.href).href);$("ct").appendChild(b)}};
+
+function sapXep(){az=!az;$("sx").classList.toggle("on",az);ve()}
+function doiKieu(){const l=document.body.classList.toggle("luoi");$("kieu").textContent=l?"Dạng danh sách":"Dạng lưới";luu("pkg-luoi",l)}
+
+// Mod nổi bật đổi theo ngày
+function noiBat(){
+  const h=Math.floor(Date.now()/864e5)%MODS.length,m=MODS[h];
+  $("hot").style.display=m?"":"none";
+  if(m)$("hot").innerHTML=`<span>${ic(m[2])}</span><div>Nổi bật hôm nay<h2>${m[0]}</h2></div><button class="on" onclick="xem(${h})">Xem</button>`;
+}
+noiBat();
+if(doc("pkg-luoi",false))doiKieu();
+doToi(doc("pkg-toi",.5));
+chonNen(VIDEO?doc("pkg-nen","video"):"cam");
+document.querySelectorAll("#dock [data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));
+ve();
+
+// ===== TÀI KHOẢN (lưu trên máy này) =====
+const bam=t=>{let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+let users=()=>doc("pkg-users",{});
+let dangVao=()=>{const n=doc("pkg-ai",null),u=users()[n];return u&&!u.khoa?n:null};
+function taiKhoan(){
+  const n=dangVao();
+  if(n)return mo(`<h2>Xin chào, ${n}</h2><div class="ds-nut"><button onclick="dangXuat()">Đăng xuất</button></div>`);
+  mo(`<h2>Đăng nhập</h2><div class="ds-nut"><input id="ten" placeholder="Tên tài khoản (3–16 chữ, số)" maxlength="16" autocomplete="username"><input id="mk" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password"><button class="on" onclick="vao(false)">Đăng nhập</button><button onclick="vao(true)">Tạo tài khoản mới</button></div>`);
+}
+function vao(moi){
+  const n=$("ten").value.trim().toLowerCase(),m=$("mk").value,u=users();
+  if(!/^[a-z0-9_]{3,16}$/.test(n)||m.length<6)return bao("Tên hoặc mật khẩu chưa đúng định dạng");
+  const co=Object.hasOwn(u,n);
+  if(moi){if(co)return bao("Tên này đã có người dùng");u[n]={p:bam(n+m)};luu("pkg-users",u)}
+  else if(!co||u[n].p!=bam(n+m))return bao("Sai tên hoặc mật khẩu");
+  else if(u[n].khoa)return bao("Tài khoản đã bị khóa");
+  luu("pkg-ai",n);$("ct").close();bao("Đã đăng nhập");
+}
+function dangXuat(){luu("pkg-ai",null);$("ct").close();bao("Đã đăng xuất")}
+document.addEventListener("click",e=>{
+  if(batDN&&!dangVao()&&e.target.closest("a.nut")){e.preventDefault();taiKhoan();bao("Hãy đăng nhập để tải mod")}
+},true);
+
+// ===== ADMIN =====
+const MA_ADMIN="1234231";
+let laAdmin=false,sua=-1;
+function hoiMa(){
+  if($("cong"))return;
+  if(laAdmin)return moAdmin();
+  mo(`<h2>Mã admin</h2><div class="ds-nut"><input id="pin" type="password" inputmode="numeric"><button class="on" onclick="kiemMa()">Vào</button></div>`);
+}
+function kiemMa(){if($("pin").value!=MA_ADMIN)return bao("Sai mã");laAdmin=true;$("ct").close();moAdmin()}
+addEventListener("touchstart",e=>{if(e.touches.length>=4&&!$("qt").classList.contains("mo"))hoiMa()},{passive:true});
+let dem=0,lan=0;
+document.querySelector("footer").onclick=()=>{dem=Date.now()-lan<600?dem+1:1;lan=Date.now();if(dem==7)hoiMa()};
+
+const cauHinh=()=>({mods:MODS,logo:LOGO,video:VIDEO,tbao,batDN,nhac:NHAC});
+function apDung(){
+  $("tb").textContent=tbao;$("tb").style.display=tbao?"":"none";
+  if(LOGO){const g=new Image();g.alt="Logo";g.onload=()=>$("logo").replaceChildren(g);g.src=LOGO}else $("logo").innerHTML=ic("bingo");
+  if((vd.getAttribute("src")||"")!=VIDEO){if(VIDEO){vd.muted=true;vd.src=VIDEO}else{vd.removeAttribute("src");vd.load();chonNen("cam")}phat()}
+  loai="Tất cả";veLoai();ve();noiBat();
+}
+function luuCH(){luu("pkg-cfg",cauHinh());luu("pkg-xem",[]);apDung();moAdmin();bao("Đã lưu")}
+function moAdmin(){
+  const u=users(),o=["Tên mod","Loại",null,"Mô tả","Link tải","Link ảnh"],m=MODS[sua]||["","","cuoc","","",""];
+  $("qt").innerHTML=`<div><h2>Trang quản trị</h2><button onclick="thoatAdmin()">Đóng trang admin</button>
+  <section><h2>${sua<0?"Thêm mục tải":"Sửa mục tải"}</h2>${o.map((t,i)=>t?`<input id="f${i}" placeholder="${t}" value="${m[i]}">`:`<select id="f2">${Object.keys(HINH).map(k=>`<option ${k==m[2]?"selected":""}>${k}</option>`).join("")}</select>`).join("")}<button class="on" onclick="luuMod()">Lưu mục tải</button></section>
+  <section><h2>Danh sách (${MODS.length})</h2>${MODS.map((x,i)=>`<div class="dong"><span>${x[0]}</span><button onclick="len(${i})">Lên</button><button onclick="sua=${i};moAdmin();$('qt').scrollTop=0">Sửa</button><button onclick="xoa(this,${i})">Xóa</button></div>`).join("")}</section>
+  <section><h2>Cài đặt web</h2><input id="cl" placeholder="Link logo" value="${LOGO}"><input id="cv2" placeholder="Link video nền" value="${VIDEO}"><input id="cnh" placeholder="Tên file nhạc hoặc link nhạc" value="${NHAC}"><input id="ctb" placeholder="Thông báo đầu trang" value="${tbao}"><label><input id="cdn" type="checkbox" style="width:auto" ${batDN?"checked":""}> Phải đăng nhập mới tải được</label><button class="on" onclick="luuCaiDat()">Lưu cài đặt</button></section>
+  <section><h2>Tài khoản</h2>${Object.keys(u).map(n=>`<div class="dong"><span>${u[n].ten||n}${u[n].khoa?" (đã khóa)":""}</span><button onclick="khoa('${n}')">${u[n].khoa?"Mở":"Khóa"}</button><button onclick="xoaTK(this,'${n}')">Xóa</button></div>`).join("")||"Chưa có tài khoản"}</section>
+  <section><h2>Xuất / nhập cấu hình</h2><textarea id="js" rows="4" placeholder="Cấu hình JSON"></textarea><button onclick="xuat()">Xuất và chép</button><button onclick="nhap()">Nhập cấu hình</button></section></div>`;
+  $("qt").classList.add("mo");
+}
+function thoatAdmin(){$("qt").classList.remove("mo");sua=-1}
+function luuMod(){
+  const m=[0,1,2,3,4,5].map(i=>sach($("f"+i).value));
+  if(!m[0]||!m[1])return bao("Cần nhập tên và loại");
+  sua<0?MODS.push(m):MODS[sua]=m;sua=-1;luuCH();
+}
+function len(i){if(i){[MODS[i-1],MODS[i]]=[MODS[i],MODS[i-1]];sua=-1;luuCH()}}
+function chac(b){if(b.dataset.c)return true;b.dataset.c=1;b.textContent="Chắc chưa?";return false}
+function xoa(b,i){if(chac(b)){MODS.splice(i,1);sua=-1;luuCH()}}
+function luuCaiDat(){LOGO=sach($("cl").value);VIDEO=sach($("cv2").value);tbao=sach($("ctb").value);batDN=$("cdn").checked;NHAC=sach($("cnh").value);bai.pause();$("am").innerHTML=ic("tat");luuCH()}
+function khoa(n){const u=users();u[n].khoa=!u[n].khoa;luu("pkg-users",u);moAdmin()}
+function xoaTK(b,n){if(chac(b)){const u=users();delete u[n];luu("pkg-users",u);moAdmin()}}
+function xuat(){$("js").value=JSON.stringify(cauHinh());$("js").select();chep($("js").value)}
+function nhap(){
+  try{if(!nap(JSON.parse($("js").value)))throw 0;sua=-1;luuCH()}catch(e){bao("Cấu hình không hợp lệ")}
+}
+apDung();
+
+// ===== FIREBASE =====
+if(FIREBASE.apiKey&&window.firebase){
+  firebase.initializeApp(FIREBASE);
+  const auth=firebase.auth(),db=firebase.database();
+  const thu=n=>n+"@pumpkinkg.example";
+  let toi=null,hoSo=null,laQT=false,dsTK={},dangTao=null,ngheTK=null;
+  const loi=e=>bao({"auth/email-already-in-use":"Tên này đã có người dùng","auth/invalid-credential":"Sai tên hoặc mật khẩu","auth/network-request-failed":"Mất kết nối mạng","auth/too-many-requests":"Thử quá nhiều lần, hãy đợi một lát","PERMISSION_DENIED":"Bạn không có quyền làm việc này"}[e.code]||"Lỗi: "+(e.code||e.message));
+
+  db.ref("cauhinh/json").on("value",x=>{try{if(x.val()&&nap(JSON.parse(x.val())))apDung()}catch(e){bao("Dữ liệu web bị lỗi")}},loi);
+
+  auth.onAuthStateChanged(async u=>{
+    toi=u;hoSo=null;laQT=false;laAdmin=false;dsTK={};
+    if(ngheTK){ngheTK.off();ngheTK=null}
+    if(!u){thoatAdmin();return}
+    try{
+      if(dangTao)await dangTao;
+      hoSo=(await db.ref("users/"+u.uid).get()).val();
+      if(!hoSo){hoSo={ten:u.email.split("@")[0]};await db.ref("users/"+u.uid).set(hoSo)}
+      if(hoSo.khoa){bao("Tài khoản đã bị khóa");return auth.signOut()}
+      laQT=(await db.ref("admins/"+u.uid).get()).val()===true;
+      if(laQT){ngheTK=db.ref("users");ngheTK.on("value",x=>{dsTK={};x.forEach(c=>{dsTK[c.key]={ten:sach(c.val().ten),khoa:!!c.val().khoa}})},loi)}
+    }catch(e){loi(e)}
+  });
+
+  dangVao=()=>toi&&hoSo&&!hoSo.khoa?sach(hoSo.ten):null;
+  users=()=>dsTK;
+  vao=async moi=>{
+    const n=$("ten").value.trim().toLowerCase(),m=$("mk").value;
+    if(!/^[a-z0-9_]{3,16}$/.test(n)||m.length<6)return bao("Tên hoặc mật khẩu chưa đúng định dạng");
+    try{await(moi?auth.createUserWithEmailAndPassword(thu(n),m):auth.signInWithEmailAndPassword(thu(n),m));$("ct").close();bao("Đã đăng nhập")}catch(e){loi(e)}
   };
-  const melody = [
-    'E5','G5','C6','B5','G5','A5','C6','E6','D6','C6',
-    'G5','A5','B5','C6','B5','A5','G5','E5','REST',
-    'C5','E5','G5','A5','G5','E5','C5','D5','REST'
-  ];
-  const chords = ['C3','G2','A2','F2','C3','G2','A2','F2'];
+  dangXuat=()=>{auth.signOut();$("ct").close();bao("Đã đăng xuất")};
+  const tkGoc=taiKhoan;
+  taiKhoan=()=>{tkGoc();if(toi&&dangVao()){const b=document.createElement("button");b.textContent="Chép UID của tôi";b.onclick=()=>chep(toi.uid);$("ct").appendChild(b)}};
+  kiemMa=()=>{
+    if($("pin").value!=MA_ADMIN)return bao("Sai mã");
+    if(!laQT){taiKhoan();return bao("Hãy đăng nhập bằng tài khoản admin")}
+    laAdmin=true;$("ct").close();moAdmin();
+  };
+  luuCH=async()=>{
+    apDung();moAdmin();
+    try{await db.ref("cauhinh/json").set(JSON.stringify(cauHinh()));bao("Đã lưu cho mọi người")}catch(e){loi(e)}
+  };
+  khoa=async n=>{try{await db.ref("users/"+n+"/khoa").set(!dsTK[n].khoa);moAdmin()}catch(e){loi(e)}};
+  xoaTK=()=>bao("Hãy khóa ở đây, muốn xóa hẳn thì vào Firebase Console");
 
-  function playNote(f, start, dur, vol, type) {
-    if (!f) return;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = type || 'sine';
-    osc.frequency.value = f;
-    g.gain.setValueAtTime(0, start);
-    g.gain.linearRampToValueAtTime(vol, start + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, start + dur);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(start); osc.stop(start + dur + 0.05);
-  }
-
-  function loop() {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime + 0.1;
-    let t = now;
-    melody.forEach(n => {
-      playNote(freq[n], t, 0.5, 0.15, 'triangle');
-      t += 0.4;
-    });
-    const dur = t - now;
-    let ct = now;
-    chords.forEach(c => {
-      playNote(freq[c], ct, 2.4, 0.06, 'sine');
-      playNote(freq[c]*2, ct, 2.4, 0.03, 'sine');
-      ct += 2.4;
-    });
-    setTimeout(loop, dur * 1000 - 200);
-  }
-  loop();
+  // ===== HUY HIỆU OWNER (tài khoản có trong admins) =====
+  const TICH='<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle" aria-label="Đã xác minh"><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const chuHieu=document.createElement("p");
+  document.querySelector("header").appendChild(chuHieu);
+  const veHieu=()=>chuHieu.innerHTML=laQT&&dangVao()?`<b>${dangVao()}</b> ${TICH} Owner`:"";
+  db.ref(".info/connected").on("value",veHieu);
+  auth.onAuthStateChanged(()=>{veHieu();setTimeout(veHieu,1500);setTimeout(veHieu,5000)});
+  const tkOwner=taiKhoan;
+  taiKhoan=()=>{tkOwner();veHieu();if(laQT&&dangVao())$("ct").querySelector("h2").innerHTML=`${dangVao()} ${TICH}<br>Owner`};
 }
+
+// Tự bật nhạc: thử ngay khi vào web, nếu trình duyệt chặn thì bật ở lần chạm đầu tiên
+let daBat=false;
+function tuBat(e){
+  if(daBat||e?.target?.closest?.('[onclick="amThanh()"]'))return;
+  if(NHAC){
+    if(bai.getAttribute("src")!=NHAC)bai.src=NHAC;
+    bai.play().then(()=>{daBat=true;$("am").innerHTML=ic("loa")}).catch(()=>{});
+  }else if(e){daBat=true;if(!bat)amThanh()}
+}
+document.addEventListener("click",tuBat,true);
+document.querySelector('[onclick="amThanh()"]').addEventListener("click",()=>daBat=true);
+tuBat();
 </script>
 </body>
 </html>
