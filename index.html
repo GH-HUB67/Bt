@@ -203,7 +203,7 @@ let VIDEO="nen1.mp4";
 // DÁN CẤU HÌNH XUẤT TỪ TRANG ADMIN VÀO ĐÂY (thay chữ null) để mọi người cùng thấy
 const CAUHINH=null;
 // NHẬP TÊN FILE NHẠC VÀO ĐÂY, ví dụ "nhac.mp3" (để trống thì dùng tiếng ma mị có sẵn)
-let NHAC="music.mp3";
+let NHAC="";
 // THÊM MOD CỦA BẠN Ở ĐÂY: tên, loại, biểu tượng, mô tả, link tải, link ảnh (không bắt buộc)
 const MODS=[
  ["Bí Ngô Craft","Minecraft","cuoc","Thêm giáp bí ngô và quái đêm.",""],
@@ -448,14 +448,13 @@ document.addEventListener("click",e=>{
 },true);
 
 // ===== ADMIN =====
-const MA_ADMIN="1234231";
 let laAdmin=false,sua=-1;
 function hoiMa(){
   if($("cong"))return;
   if(laAdmin)return moAdmin();
-  mo(`<h2>Mã admin</h2><div class="ds-nut"><input id="pin" type="password" inputmode="numeric"><button class="on" onclick="kiemMa()">Vào</button></div>`);
+  mo(`<h2>Mã admin</h2><div class="ds-nut"><input id="pin" type="password"><button class="on" onclick="kiemMa()">Vào</button></div>`);
 }
-function kiemMa(){if($("pin").value!=MA_ADMIN)return bao("Sai mã");laAdmin=true;$("ct").close();moAdmin()}
+function kiemMa(){bao("Chưa kết nối được Firebase, hãy kiểm tra mạng")}
 addEventListener("touchstart",e=>{if(e.touches.length>=4&&!$("qt").classList.contains("mo"))hoiMa()},{passive:true});
 let dem=0,lan=0;
 document.querySelector("footer").onclick=()=>{dem=Date.now()-lan<600?dem+1:1;lan=Date.now();if(dem==7)hoiMa()};
@@ -530,10 +529,13 @@ if(FIREBASE.apiKey&&window.firebase){
   dangXuat=()=>{auth.signOut();$("ct").close();bao("Đã đăng xuất")};
   const tkGoc=taiKhoan;
   taiKhoan=()=>{tkGoc();if(toi&&dangVao()){const b=document.createElement("button");b.textContent="Chép UID của tôi";b.onclick=()=>chep(toi.uid);$("ct").appendChild(b)}};
-  kiemMa=()=>{
-    if($("pin").value!=MA_ADMIN)return bao("Sai mã");
-    if(!laQT){taiKhoan();return bao("Hãy đăng nhập bằng tài khoản admin")}
-    laAdmin=true;$("ct").close();moAdmin();
+  // Mã admin chính là mật khẩu của tài khoản "admin" trên Firebase (không nằm trong mã nguồn)
+  kiemMa=async()=>{
+    try{
+      const c=await auth.signInWithEmailAndPassword(thu("admin"),$("pin").value);
+      if((await db.ref("admins/"+c.user.uid).get()).val()!==true)return bao("Tài khoản admin chưa được cấp quyền");
+      laQT=laAdmin=true;$("ct").close();moAdmin();
+    }catch(e){e.code=="auth/invalid-credential"?bao("Sai mã"):loi(e)}
   };
   luuCH=async()=>{
     apDung();moAdmin();
